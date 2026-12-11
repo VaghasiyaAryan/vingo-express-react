@@ -384,29 +384,6 @@ export const team = [
     linkedin: null,
     bio: "Aryan Vaghasiya is the founder of VinGo International Pvt Ltd, directing B2B exports of dehydrated fruits, vegetables, spray-dried fruit powders and instant food mixes from India to buyers worldwide. He oversees sourcing, processing partnerships, quality control and export documentation, and brings a technology background to the business — using practical software and data to keep every order traceable from farm to container.",
   },
-  // [PLACEHOLDER] Replace the entries below with your real team members.
-  {
-    name: "Team Member",
-    role: "Sourcing & Procurement",
-    photo: null,
-    email: company.email,
-    linkedin: null,
-    bio: "Works directly with growers and processing partners across India to secure consistent, seasonal supply — checking raw material quality at source so every batch starts from the right produce.",
-  },
-  {
-    name: "Team Member",
-    role: "Quality Assurance",
-    photo: null,
-    email: company.email,
-    linkedin: null,
-    bio: "Runs batch testing for moisture, microbiology and particle size, and prepares the certificates of analysis that travel with every shipment — so what arrives matches the specification you agreed.",
-  },
-  {
-    name: "Team Member",
-    role: "Export Documentation & Logistics",
-    photo: null,
-    email: company.email,
-    linkedin: null,
-    bio: "Handles packing, phytosanitary and origin certificates, freight booking and customs paperwork, and keeps buyers updated from the moment goods leave the factory until they clear at the destination port.",
-  },
+  // Add more people here — same shape as above. The first entry is the large
+  // featured card; anyone after it appears in a grid below.
 ];
