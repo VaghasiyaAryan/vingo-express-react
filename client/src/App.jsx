@@ -17,6 +17,7 @@ const pageImports = {
   product: () => import("./pages/Product.jsx"),
   faq: () => import("./pages/FaqPage.jsx"),
   contact: () => import("./pages/ContactPage.jsx"),
+  team: () => import("./pages/Team.jsx"),
 };
 
 const AboutPage = lazy(pageImports.about);
@@ -24,6 +25,7 @@ const ProductsPage = lazy(pageImports.products);
 const Product = lazy(pageImports.product);
 const FaqPage = lazy(pageImports.faq);
 const ContactPage = lazy(pageImports.contact);
+const Team = lazy(pageImports.team);
 const BusinessCard = lazy(() => import("./pages/BusinessCard.jsx"));
 const PrivacyPolicy = lazy(() => import("./pages/legal/PrivacyPolicy.jsx"));
 const Terms = lazy(() => import("./pages/legal/Terms.jsx"));
@@ -68,6 +70,7 @@ export default function App() {
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/:slug" element={<Product />} />
           <Route path="/faq" element={<FaqPage />} />
+          <Route path="/team" element={<Team />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/card" element={<BusinessCard />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />

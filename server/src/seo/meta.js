@@ -205,6 +205,10 @@ const SITE_PAGES = {
     description: "Answers on samples, minimum order quantities, packaging, documentation and shipping for bulk buyers.",
     jsonLd: [faqLd],
   },
+  "/team": {
+    title: "Our Team",
+    description: `Meet the sourcing, quality and export team behind ${company.shortName} — the people who handle your order from sample to shipment.`,
+  },
   "/contact": {
     title: "Contact Us",
     description: `Request a quotation or samples from ${company.shortName} — by enquiry form, phone, email or WhatsApp. We usually reply within one working day.`,

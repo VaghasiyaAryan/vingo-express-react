@@ -355,3 +355,58 @@ export const businessCardName = `${businessCard.firstName} ${businessCard.lastNa
 
 /** "AV" — fallback avatar when no photo is set. */
 export const businessCardInitials = `${businessCard.firstName.charAt(0)}${businessCard.lastName.charAt(0)}`.toUpperCase();
+
+/* ============================================================================
+ * TEAM — the /team page.
+ *
+ * The first entry is shown as the large featured card; everyone else goes in
+ * the grid below it. Photo: drop a portrait (at least 600px wide, face in the
+ * upper third) in public/team/ and set `photo: "/team/name.jpg"`. Left null,
+ * the card shows the person's initials.
+ * ==========================================================================*/
+export const teamPage = {
+  eyebrow: "Our Team",
+  title: "The People Behind",
+  titleAccent: "VinGo",
+  subtitle:
+    "Sourcing, processing, quality and export specialists in Surat who handle your order — the same people you talk to from the first sample to the shipment landing at your port.",
+  ctaTitle: "Work with a team that stays with you",
+  ctaSubtitle:
+    "Tell us what you need — product, specification and volume. We'll come back with samples, pricing and a clear timeline, with no obligation.",
+};
+
+export const team = [
+  {
+    name: "Aryan Vaghasiya",
+    role: "Founder & Export Head",
+    photo: null,
+    email: company.email,
+    linkedin: null,
+    bio: "Aryan Vaghasiya is the founder of VinGo International Pvt Ltd, directing B2B exports of dehydrated fruits, vegetables, spray-dried fruit powders and instant food mixes from India to buyers worldwide. He oversees sourcing, processing partnerships, quality control and export documentation, and brings a technology background to the business — using practical software and data to keep every order traceable from farm to container.",
+  },
+  // [PLACEHOLDER] Replace the entries below with your real team members.
+  {
+    name: "Team Member",
+    role: "Sourcing & Procurement",
+    photo: null,
+    email: company.email,
+    linkedin: null,
+    bio: "Works directly with growers and processing partners across India to secure consistent, seasonal supply — checking raw material quality at source so every batch starts from the right produce.",
+  },
+  {
+    name: "Team Member",
+    role: "Quality Assurance",
+    photo: null,
+    email: company.email,
+    linkedin: null,
+    bio: "Runs batch testing for moisture, microbiology and particle size, and prepares the certificates of analysis that travel with every shipment — so what arrives matches the specification you agreed.",
+  },
+  {
+    name: "Team Member",
+    role: "Export Documentation & Logistics",
+    photo: null,
+    email: company.email,
+    linkedin: null,
+    bio: "Handles packing, phytosanitary and origin certificates, freight booking and customs paperwork, and keeps buyers updated from the moment goods leave the factory until they clear at the destination port.",
+  },
+];

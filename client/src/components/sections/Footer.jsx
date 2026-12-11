@@ -50,6 +50,7 @@ const quickLinks = [
   { href: "/about#process", label: "Our Process" },
   { href: "/about#reach", label: "Global Reach" },
   { href: "/faq", label: "FAQ" },
+  { href: "/team", label: "Our Team" },
   { href: "/contact", label: "Request a Quote" },
 ];
 

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Send, Mail } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppButton.jsx";
 import { analytics } from "@/lib/analytics.js";
@@ -11,14 +12,16 @@ export default function ProductCtas({ slug, name, enquireHref, whatsappHref, mai
 
   return (
     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-      <a
-        href={enquireHref}
+      {/* An in-app link, so the jump to the enquiry form is instant instead of
+          reloading the whole site. */}
+      <Link
+        to={enquireHref}
         onClick={() => analytics.quoteRequest("product-page-form")}
         className="btn-primary flex-1"
       >
         <Send className="h-4 w-4" />
         Enquire About This Product
-      </a>
+      </Link>
       <a
         href={whatsappHref}
         target="_blank"

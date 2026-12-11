@@ -18,6 +18,7 @@ const STATIC_ROUTES = [
   "/about",
   "/products",
   "/faq",
+  "/team",
   "/contact",
   "/privacy-policy",
   "/terms-and-conditions",
@@ -95,6 +96,7 @@ wellKnownRouter.get(
       `- [About](${BASE}/about): who we are, how we process and the markets we ship to`,
       `- [Products](${BASE}/products): the full catalogue by category`,
       `- [FAQ](${BASE}/faq): samples, minimum orders, packaging, documentation and shipping`,
+      `- [Team](${BASE}/team): the people who handle sourcing, quality and export`,
       `- [Contact](${BASE}/contact): request a quotation or samples`,
     ];
 

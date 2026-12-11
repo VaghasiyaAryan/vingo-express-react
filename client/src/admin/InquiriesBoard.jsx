@@ -46,8 +46,11 @@ function waLinkFor(row) {
 }
 
 function toCsvValue(value) {
-  const str = String(value ?? "");
-  return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+  let str = String(value ?? "");
+  // A cell starting with = + - @ is run as a formula by Excel and Sheets;
+  // enquiry text is typed by the public, so neutralise it.
+  if (/^[=+\-@\t\r]/.test(str)) str = `'${str}`;
+  return /[",\r\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
 }
 
 function downloadCsv(rows) {
@@ -82,13 +85,20 @@ function downloadCsv(rows) {
         .join(",")
     );
   }
-  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  // The BOM makes Excel read the file as UTF-8, so names and messages with
+  // accents or non-Latin scripts are not garbled. CRLF is what Excel expects.
+  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
   a.download = `vingo-enquiries-${new Date().toISOString().slice(0, 10)}.csv`;
+  // Firefox only follows a download link that is in the document, and Safari
+  // can lose the file if the URL is revoked before the download starts.
+  a.style.display = "none";
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
 function StatusSelect({ row, onChanged }) {

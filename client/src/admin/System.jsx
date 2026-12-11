@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   RefreshCw,
   Server,
@@ -135,8 +135,31 @@ export default function System() {
   const [pinging, setPinging] = useState(false);
   const [, forceTick] = useState(0);
 
+  // One round of pings is three requests in a row and can take longer than
+  // the poll interval on a slow link. Skip a tick rather than stack rounds on
+  // top of each other.
+  const inFlight = useRef(false);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+
   const runPing = useCallback(async () => {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setPinging(true);
+    try {
+      await pingOnce();
+    } finally {
+      inFlight.current = false;
+      if (mounted.current) setPinging(false);
+    }
+  }, []);
+
+  const pingOnce = async () => {
 
     const healthStart = performance.now();
     try {
@@ -167,9 +190,8 @@ export default function System() {
       setHistory((h) => ({ ...h, [key]: pushHistory(h[key], result.ms) }));
     }
 
-    setLastPing(new Date());
-    setPinging(false);
-  }, []);
+    if (mounted.current) setLastPing(new Date());
+  };
 
   useEffect(() => {
     runPing();

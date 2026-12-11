@@ -21,6 +21,9 @@ export class ApiError extends Error {
   }
 }
 
+/** Fired on window when an /api/admin request comes back 401. */
+export const SESSION_EXPIRED_EVENT = "vingo:session-expired";
+
 // ------------------------------------------------------- in-flight tracking
 
 const listeners = new Set();
@@ -74,6 +77,12 @@ async function request(path, { method = "GET", body, file, signal, background = 
     }
 
     if (!response.ok) {
+      // An admin call refused for lack of a session means the cookie expired
+      // (or the password changed) mid-visit. Tell the admin shell, which sends
+      // the user back to the login screen instead of showing "Unauthorized".
+      if (response.status === 401 && path.startsWith("/api/admin")) {
+        window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+      }
       throw new ApiError(data?.error || `Request failed (${response.status})`, { status: response.status, data });
     }
 
